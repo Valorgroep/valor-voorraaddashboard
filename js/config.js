@@ -21,8 +21,9 @@ const DEFAULT_STREAMS = [
 
 const DEFAULT_MATERIALS = ["Dakleer", "Gipsplaten", "Asfalt"];
 
-const DEFAULT_ORANGE = 80;      // m³ op vloer: plannen
-const DEFAULT_RED = 120;        // m³ op vloer: urgent
+const DEFAULT_ORANGE = 100;      // m³ op vloer: plannen
+const DEFAULT_RED = 300;        // m³ op vloer: urgent
 
 const FLOOR_STEP = 5;           // + en − bij "op vloer" in m³
 const CONTAINER_LONG_DAYS = 2;  // volle container staat te lang: rood
+

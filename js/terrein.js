@@ -39,7 +39,7 @@ function renderTerrainHome(db) {
             <button class="action-card" type="button" data-action="start-container">
                 <span class="action-icon">＋</span>
                 <span class="action-title">Volle container aanmelden</span>
-                <span class="action-sub">Ander materiaal, of later op de dag</span>
+               
             </button>
 
         </section>

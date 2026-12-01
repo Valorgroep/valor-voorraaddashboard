@@ -29,12 +29,6 @@ function renderOffice(db) {
         activeStreams(db).forEach(s => { if ((c.values[s.id]?.floor || 0) >= s.orange) overLimit++; });
     });
 
-    const weekAgo = Date.now() - 7 * 864e5;
-    const done = db.units
-        .filter(u => DONE_STATUSES.includes(u.status))
-        .filter(u => sel === "Alle" || u.location === sel)
-        .filter(u => new Date(u.doneAt || 0).getTime() >= weekAgo)
-        .sort((a, b) => (b.doneAt || "").localeCompare(a.doneAt || ""));
 
     return `
         <div class="page-head">
@@ -94,31 +88,6 @@ function renderOffice(db) {
                 ${locs.map(loc => stockBlock(db, loc, locs.length > 1)).join("")}
             </section>
         </div>
-
-        <section class="panel">
-            <div class="panel-head">
-                <h3>Afgevoerd, laatste 7 dagen</h3>
-                <span class="muted">${done.length} stuks</span>
-            </div>
-            ${done.length ? `
-                <div class="table-scroll">
-                    <table class="simple-table">
-                        <thead><tr><th>Wanneer</th><th>Container</th><th>Materiaal</th><th>Locatie</th><th>Verwerker</th></tr></thead>
-                        <tbody>
-                            ${done.map(u => `
-                                <tr>
-                                    <td>${fmtDateTime(u.doneAt)}</td>
-                                    <td>${sizeText(u)}</td>
-                                    <td>${esc(u.material)}</td>
-                                    <td>${esc(u.location)}</td>
-                                    <td>${esc(u.processor || "")}</td>
-                                </tr>
-                            `).join("")}
-                        </tbody>
-                    </table>
-                </div>
-            ` : `<div class="empty small">Nog niets afgevoerd deze week.</div>`}
-        </section>
     `;
 }
 
